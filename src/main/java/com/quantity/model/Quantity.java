@@ -42,6 +42,29 @@ public class Quantity<U extends IMeasurable> {
         return new Quantity<>(newValue, targetUnit);
     }
 
+    public Quantity<U> subtract(Quantity<U> other) {
+        return this.subtract(other, this.unit);
+    }
+
+    public Quantity<U> subtract(Quantity<U> other, U targetUnit) {
+        if (other == null || targetUnit == null) {
+            throw new IllegalArgumentException("Arguments cannot be null");
+        }
+        double totalBaseValue = this.getBaseValue() - other.getBaseValue();
+        double newValue = targetUnit.convertFromBaseUnit(totalBaseValue);
+        return new Quantity<>(newValue, targetUnit);
+    }
+
+    public double divide(Quantity<U> other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Arguments cannot be null");
+        }
+        if (other.getBaseValue() == 0.0) {
+            throw new ArithmeticException("Cannot divide by zero quantity");
+        }
+        return this.getBaseValue() / other.getBaseValue();
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;

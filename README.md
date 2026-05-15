@@ -54,9 +54,14 @@
 - **Objective**: Create VolumeUnit enum and reuse generic Quantity.
 - **Concepts Used**: Code Reuse, Enums.
 - **Branch**: `uc11-volume-measurement`
+
+## UC12 - Subtraction and Division
+- **Objective**: Add subtract() and divide() methods to Quantity.
+- **Concepts Used**: Mathematical operations, Exception Handling.
+- **Branch**: `uc12-subtraction-division`
 - **Sample Output**:
   ```
   === Quantity Measurement Application ===
-  1 Litre == 1000 ML: true
-  1 Gallon in Litres: 3.78541
+  2 Feet - 1 Foot (in Feet): 1.0
+  2 Feet / 1 Foot: 2.0
   ```
