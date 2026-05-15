@@ -51,4 +51,22 @@ public class QuantityLengthTest {
     public void givenNegativeValue_ShouldThrowException() {
         assertThrows(IllegalArgumentException.class, () -> new QuantityLength(-1.0, LengthUnit.FEET));
     }
+
+    @Test
+    public void given1Foot_WhenConvertedToInches_ShouldReturn12() {
+        QuantityLength feet = new QuantityLength(1.0, LengthUnit.FEET);
+        assertEquals(12.0, feet.convertTo(LengthUnit.INCHES), 0.0001);
+    }
+
+    @Test
+    public void given1Yard_WhenConvertedToFeet_ShouldReturn3() {
+        QuantityLength yard = new QuantityLength(1.0, LengthUnit.YARDS);
+        assertEquals(3.0, yard.convertTo(LengthUnit.FEET), 0.0001);
+    }
+
+    @Test
+    public void givenNullTargetUnit_WhenConverted_ShouldThrowException() {
+        QuantityLength feet = new QuantityLength(1.0, LengthUnit.FEET);
+        assertThrows(IllegalArgumentException.class, () -> feet.convertTo(null));
+    }
 }

@@ -45,3 +45,15 @@
   1 Yard == 3 Feet: true
   2 Inches == 5 Centimeters: true
   ```
+
+## UC5 - Unit Conversion
+- **Objective**: Add convert() functionality.
+- **Concepts Used**: Centralized logic, Enum factors.
+- **Branch**: `uc5-unit-conversion`
+- **Sample Output**:
+  ```
+  === Quantity Measurement Application ===
+  1 Yard == 3 Feet: true
+  2 Inches == 5 Centimeters: true
+  2 Feet in Inches is: 24.0
+  ```

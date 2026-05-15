@@ -18,6 +18,13 @@ public class QuantityLength {
         return value * unit.getConversionFactor();
     }
 
+    public double convertTo(LengthUnit targetUnit) {
+        if (targetUnit == null) {
+            throw new IllegalArgumentException("Target unit cannot be null");
+        }
+        return this.getBaseValue() / targetUnit.getConversionFactor();
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;

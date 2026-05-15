@@ -15,6 +15,9 @@ public class QuantityMeasurementApp {
             QuantityLength inches = new QuantityLength(2.0, LengthUnit.INCHES);
             QuantityLength cm = new QuantityLength(5.0, LengthUnit.CENTIMETERS);
             System.out.println("2 Inches == 5 Centimeters: " + inches.equals(cm));
+
+            QuantityLength length = new QuantityLength(2.0, LengthUnit.FEET);
+            System.out.println("2 Feet in Inches is: " + length.convertTo(LengthUnit.INCHES));
             
         } catch (Exception e) {
             System.err.println("Error: " + e.getMessage());
