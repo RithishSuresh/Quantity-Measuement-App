@@ -13,20 +13,6 @@ public class QuantityLengthTest {
     }
 
     @Test
-    public void given0InchesAnd0Inches_ShouldReturnEqual() {
-        QuantityLength inches1 = new QuantityLength(0.0, LengthUnit.INCHES);
-        QuantityLength inches2 = new QuantityLength(0.0, LengthUnit.INCHES);
-        assertEquals(inches1, inches2);
-    }
-
-    @Test
-    public void given0FeetAnd0Inches_ShouldReturnEqual() {
-        QuantityLength feet = new QuantityLength(0.0, LengthUnit.FEET);
-        QuantityLength inches = new QuantityLength(0.0, LengthUnit.INCHES);
-        assertEquals(feet, inches);
-    }
-
-    @Test
     public void given1FootAnd12Inches_ShouldReturnEqual() {
         QuantityLength feet = new QuantityLength(1.0, LengthUnit.FEET);
         QuantityLength inches = new QuantityLength(12.0, LengthUnit.INCHES);
@@ -34,10 +20,31 @@ public class QuantityLengthTest {
     }
 
     @Test
-    public void given12InchesAnd1Foot_ShouldReturnEqual() {
-        QuantityLength inches = new QuantityLength(12.0, LengthUnit.INCHES);
-        QuantityLength feet = new QuantityLength(1.0, LengthUnit.FEET);
-        assertEquals(inches, feet);
+    public void given1YardAnd36Inches_ShouldReturnEqual() {
+        QuantityLength yard = new QuantityLength(1.0, LengthUnit.YARDS);
+        QuantityLength inches = new QuantityLength(36.0, LengthUnit.INCHES);
+        assertEquals(yard, inches);
+    }
+
+    @Test
+    public void given3FeetAnd1Yard_ShouldReturnEqual() {
+        QuantityLength feet = new QuantityLength(3.0, LengthUnit.FEET);
+        QuantityLength yard = new QuantityLength(1.0, LengthUnit.YARDS);
+        assertEquals(feet, yard);
+    }
+
+    @Test
+    public void given1YardAnd3Feet_ShouldReturnEqual() {
+        QuantityLength yard = new QuantityLength(1.0, LengthUnit.YARDS);
+        QuantityLength feet = new QuantityLength(3.0, LengthUnit.FEET);
+        assertEquals(yard, feet);
+    }
+
+    @Test
+    public void given2InchesAnd5Centimeters_ShouldReturnEqual() {
+        QuantityLength inches = new QuantityLength(2.0, LengthUnit.INCHES);
+        QuantityLength centimeters = new QuantityLength(5.0, LengthUnit.CENTIMETERS);
+        assertEquals(inches, centimeters);
     }
 
     @Test

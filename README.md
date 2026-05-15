@@ -34,3 +34,14 @@
   0 Inches == 0 Inches: true
   1 Foot == 12 Inches: true
   ```
+
+## UC4 - Add Yards and Centimeters
+- **Objective**: Add Yards and Centimeters to length units.
+- **Concepts Used**: Enum Expansion.
+- **Branch**: `uc4-yards-centimeters-support`
+- **Sample Output**:
+  ```
+  === Quantity Measurement Application ===
+  1 Yard == 3 Feet: true
+  2 Inches == 5 Centimeters: true
+  ```

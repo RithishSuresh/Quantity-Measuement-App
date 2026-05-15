@@ -23,7 +23,7 @@ public class QuantityLength {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         QuantityLength that = (QuantityLength) obj;
-        return Double.compare(that.getBaseValue(), this.getBaseValue()) == 0;
+        return Math.abs(this.getBaseValue() - that.getBaseValue()) < 0.0001;
     }
 
     @Override
