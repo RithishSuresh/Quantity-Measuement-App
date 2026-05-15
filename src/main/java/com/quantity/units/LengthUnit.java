@@ -1,4 +1,4 @@
-package com.quantity.model;
+package com.quantity.units;
 
 public enum LengthUnit {
     FEET(12.0),
@@ -12,7 +12,11 @@ public enum LengthUnit {
         this.conversionFactor = conversionFactor;
     }
 
-    public double getConversionFactor() {
-        return conversionFactor;
+    public double convertToBaseUnit(double value) {
+        return value * this.conversionFactor;
+    }
+
+    public double convertFromBaseUnit(double baseValue) {
+        return baseValue / this.conversionFactor;
     }
 }

@@ -1,5 +1,6 @@
 package com.quantity.model;
 
+import com.quantity.units.LengthUnit;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -92,9 +93,6 @@ public class QuantityLengthTest {
         QuantityLength feet = new QuantityLength(1.0, LengthUnit.FEET);
         QuantityLength inches = new QuantityLength(12.0, LengthUnit.INCHES);
         QuantityLength result = feet.add(inches, LengthUnit.YARDS);
-        
-        // 1 foot + 12 inches (1 foot) = 2 feet.
-        // 2 feet in yards = 2/3 yards
         QuantityLength expected = new QuantityLength(2.0 / 3.0, LengthUnit.YARDS);
         assertEquals(expected, result);
     }

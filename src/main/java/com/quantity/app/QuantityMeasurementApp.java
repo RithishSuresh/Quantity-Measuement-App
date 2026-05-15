@@ -1,6 +1,6 @@
 package com.quantity.app;
 
-import com.quantity.model.LengthUnit;
+import com.quantity.units.LengthUnit;
 import com.quantity.model.QuantityLength;
 
 public class QuantityMeasurementApp {

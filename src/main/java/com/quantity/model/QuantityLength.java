@@ -1,5 +1,6 @@
 package com.quantity.model;
 
+import com.quantity.units.LengthUnit;
 import java.util.Objects;
 
 public class QuantityLength {
@@ -15,14 +16,14 @@ public class QuantityLength {
     }
 
     public double getBaseValue() {
-        return value * unit.getConversionFactor();
+        return unit.convertToBaseUnit(value);
     }
 
     public double convertTo(LengthUnit targetUnit) {
         if (targetUnit == null) {
             throw new IllegalArgumentException("Target unit cannot be null");
         }
-        return this.getBaseValue() / targetUnit.getConversionFactor();
+        return targetUnit.convertFromBaseUnit(this.getBaseValue());
     }
 
     public QuantityLength add(QuantityLength other) {
@@ -34,7 +35,7 @@ public class QuantityLength {
             throw new IllegalArgumentException("Arguments cannot be null");
         }
         double totalBaseValue = this.getBaseValue() + other.getBaseValue();
-        double newValue = totalBaseValue / targetUnit.getConversionFactor();
+        double newValue = targetUnit.convertFromBaseUnit(totalBaseValue);
         return new QuantityLength(newValue, targetUnit);
     }
 
