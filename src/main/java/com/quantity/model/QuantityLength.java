@@ -25,6 +25,15 @@ public class QuantityLength {
         return this.getBaseValue() / targetUnit.getConversionFactor();
     }
 
+    public QuantityLength add(QuantityLength other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Cannot add null quantity");
+        }
+        double totalBaseValue = this.getBaseValue() + other.getBaseValue();
+        double newValue = totalBaseValue / this.unit.getConversionFactor();
+        return new QuantityLength(newValue, this.unit);
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;

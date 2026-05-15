@@ -57,3 +57,13 @@
   2 Inches == 5 Centimeters: true
   2 Feet in Inches is: 24.0
   ```
+
+## UC6 - Addition of Length Units
+- **Objective**: Add two QuantityLength objects.
+- **Concepts Used**: Immutable objects, Base Unit Addition.
+- **Branch**: `uc6-addition-length-units`
+- **Sample Output**:
+  ```
+  === Quantity Measurement Application ===
+  2 Inches + 2 Inches = 4 Inches: true
+  ```

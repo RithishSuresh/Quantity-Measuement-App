@@ -69,4 +69,30 @@ public class QuantityLengthTest {
         QuantityLength feet = new QuantityLength(1.0, LengthUnit.FEET);
         assertThrows(IllegalArgumentException.class, () -> feet.convertTo(null));
     }
+
+    @Test
+    public void given2InchesAnd2Inches_WhenAdded_ShouldReturn4Inches() {
+        QuantityLength inches1 = new QuantityLength(2.0, LengthUnit.INCHES);
+        QuantityLength inches2 = new QuantityLength(2.0, LengthUnit.INCHES);
+        QuantityLength expected = new QuantityLength(4.0, LengthUnit.INCHES);
+        assertEquals(expected, inches1.add(inches2));
+    }
+
+    @Test
+    public void given1FootAnd2Inches_WhenAdded_ShouldReturn14InchesInFootUnitEquivalent() {
+        QuantityLength feet = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength inches = new QuantityLength(2.0, LengthUnit.INCHES);
+        QuantityLength result = feet.add(inches);
+        
+        // 1 Foot + 2 Inches = 14 Inches. But returned in FEET, so 14/12 Feet.
+        // But equality checks base values, so we can just check if result equals 14 Inches.
+        QuantityLength expected = new QuantityLength(14.0, LengthUnit.INCHES);
+        assertEquals(expected, result);
+    }
+
+    @Test
+    public void givenNull_WhenAdded_ShouldThrowException() {
+        QuantityLength feet = new QuantityLength(1.0, LengthUnit.FEET);
+        assertThrows(IllegalArgumentException.class, () -> feet.add(null));
+    }
 }
