@@ -26,12 +26,16 @@ public class QuantityLength {
     }
 
     public QuantityLength add(QuantityLength other) {
-        if (other == null) {
-            throw new IllegalArgumentException("Cannot add null quantity");
+        return this.add(other, this.unit);
+    }
+
+    public QuantityLength add(QuantityLength other, LengthUnit targetUnit) {
+        if (other == null || targetUnit == null) {
+            throw new IllegalArgumentException("Arguments cannot be null");
         }
         double totalBaseValue = this.getBaseValue() + other.getBaseValue();
-        double newValue = totalBaseValue / this.unit.getConversionFactor();
-        return new QuantityLength(newValue, this.unit);
+        double newValue = totalBaseValue / targetUnit.getConversionFactor();
+        return new QuantityLength(newValue, targetUnit);
     }
 
     @Override

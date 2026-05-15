@@ -67,3 +67,13 @@
   === Quantity Measurement Application ===
   2 Inches + 2 Inches = 4 Inches: true
   ```
+
+## UC7 - Addition with Explicit Target Unit
+- **Objective**: Allow specifying target unit.
+- **Concepts Used**: Method Overloading, Immutability.
+- **Branch**: `uc7-addition-target-unit`
+- **Sample Output**:
+  ```
+  === Quantity Measurement Application ===
+  1 Foot + 12 Inches in Yards: 0.6666666666666666
+  ```

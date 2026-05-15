@@ -83,10 +83,19 @@ public class QuantityLengthTest {
         QuantityLength feet = new QuantityLength(1.0, LengthUnit.FEET);
         QuantityLength inches = new QuantityLength(2.0, LengthUnit.INCHES);
         QuantityLength result = feet.add(inches);
-        
-        // 1 Foot + 2 Inches = 14 Inches. But returned in FEET, so 14/12 Feet.
-        // But equality checks base values, so we can just check if result equals 14 Inches.
         QuantityLength expected = new QuantityLength(14.0, LengthUnit.INCHES);
+        assertEquals(expected, result);
+    }
+
+    @Test
+    public void given1FootAnd12Inches_WhenAddedWithYardTarget_ShouldReturnYards() {
+        QuantityLength feet = new QuantityLength(1.0, LengthUnit.FEET);
+        QuantityLength inches = new QuantityLength(12.0, LengthUnit.INCHES);
+        QuantityLength result = feet.add(inches, LengthUnit.YARDS);
+        
+        // 1 foot + 12 inches (1 foot) = 2 feet.
+        // 2 feet in yards = 2/3 yards
+        QuantityLength expected = new QuantityLength(2.0 / 3.0, LengthUnit.YARDS);
         assertEquals(expected, result);
     }
 
