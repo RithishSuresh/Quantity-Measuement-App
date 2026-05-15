@@ -39,8 +39,14 @@
 - **Objective**: Move LengthUnit to standalone file, delegate conversion logic.
 - **Concepts Used**: Encapsulation, Delegation.
 - **Branch**: `uc8-standalone-unit-enum`
+
+## UC9 - Weight Measurement
+- **Objective**: Create WeightUnit and QuantityWeight class.
+- **Concepts Used**: Enums, Equality, Addition.
+- **Branch**: `uc9-weight-measurement`
 - **Sample Output**:
   ```
   === Quantity Measurement Application ===
-  1 Foot + 12 Inches in Yards: 0.6666666666666666
+  1 KG == 1000 Grams: true
+  500 Grams + 500 Grams in KG: 1.0
   ```
