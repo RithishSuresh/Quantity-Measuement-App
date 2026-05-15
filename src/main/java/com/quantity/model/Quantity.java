@@ -29,17 +29,38 @@ public class Quantity<U extends IMeasurable> {
         return targetUnit.convertFromBaseUnit(this.getBaseValue());
     }
 
+    private double performOperation(Quantity<U> other, ArithmeticOperation operation) {
+        if (other == null) {
+            throw new IllegalArgumentException("Arguments cannot be null");
+        }
+        double value1 = this.getBaseValue();
+        double value2 = other.getBaseValue();
+
+        switch (operation) {
+            case ADD:
+                return value1 + value2;
+            case SUBTRACT:
+                return value1 - value2;
+            case DIVIDE:
+                if (value2 == 0.0) {
+                    throw new ArithmeticException("Cannot divide by zero quantity");
+                }
+                return value1 / value2;
+            default:
+                throw new UnsupportedOperationException("Operation not supported");
+        }
+    }
+
     public Quantity<U> add(Quantity<U> other) {
         return this.add(other, this.unit);
     }
 
     public Quantity<U> add(Quantity<U> other, U targetUnit) {
-        if (other == null || targetUnit == null) {
-            throw new IllegalArgumentException("Arguments cannot be null");
+        if (targetUnit == null) {
+            throw new IllegalArgumentException("Target unit cannot be null");
         }
-        double totalBaseValue = this.getBaseValue() + other.getBaseValue();
-        double newValue = targetUnit.convertFromBaseUnit(totalBaseValue);
-        return new Quantity<>(newValue, targetUnit);
+        double result = performOperation(other, ArithmeticOperation.ADD);
+        return new Quantity<>(targetUnit.convertFromBaseUnit(result), targetUnit);
     }
 
     public Quantity<U> subtract(Quantity<U> other) {
@@ -47,22 +68,15 @@ public class Quantity<U extends IMeasurable> {
     }
 
     public Quantity<U> subtract(Quantity<U> other, U targetUnit) {
-        if (other == null || targetUnit == null) {
-            throw new IllegalArgumentException("Arguments cannot be null");
+        if (targetUnit == null) {
+            throw new IllegalArgumentException("Target unit cannot be null");
         }
-        double totalBaseValue = this.getBaseValue() - other.getBaseValue();
-        double newValue = targetUnit.convertFromBaseUnit(totalBaseValue);
-        return new Quantity<>(newValue, targetUnit);
+        double result = performOperation(other, ArithmeticOperation.SUBTRACT);
+        return new Quantity<>(targetUnit.convertFromBaseUnit(result), targetUnit);
     }
 
     public double divide(Quantity<U> other) {
-        if (other == null) {
-            throw new IllegalArgumentException("Arguments cannot be null");
-        }
-        if (other.getBaseValue() == 0.0) {
-            throw new ArithmeticException("Cannot divide by zero quantity");
-        }
-        return this.getBaseValue() / other.getBaseValue();
+        return performOperation(other, ArithmeticOperation.DIVIDE);
     }
 
     @Override

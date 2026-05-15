@@ -59,6 +59,11 @@
 - **Objective**: Add subtract() and divide() methods to Quantity.
 - **Concepts Used**: Mathematical operations, Exception Handling.
 - **Branch**: `uc12-subtraction-division`
+
+## UC13 - Centralized Arithmetic Logic
+- **Objective**: Refactor duplicated arithmetic logic using an enum and helper method.
+- **Concepts Used**: Code Refactoring, DRY principle, Enums.
+- **Branch**: `uc13-centralized-arithmetic-logic`
 - **Sample Output**:
   ```
   === Quantity Measurement Application ===
