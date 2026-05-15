@@ -49,10 +49,14 @@
 - **Objective**: Create IMeasurable interface and generic Quantity<U> class.
 - **Concepts Used**: Interfaces, Generics, Type Safety.
 - **Branch**: `uc10-generic-quantity-interface`
+
+## UC11 - Volume Measurement
+- **Objective**: Create VolumeUnit enum and reuse generic Quantity.
+- **Concepts Used**: Code Reuse, Enums.
+- **Branch**: `uc11-volume-measurement`
 - **Sample Output**:
   ```
   === Quantity Measurement Application ===
-  1 Foot + 12 Inches in Yards: 0.6666666666666666
-  1 KG == 1000 Grams: true
-  500 Grams + 500 Grams in KG: 1.0
+  1 Litre == 1000 ML: true
+  1 Gallon in Litres: 3.78541
   ```

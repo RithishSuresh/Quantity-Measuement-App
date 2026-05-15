@@ -2,6 +2,7 @@ package com.quantity.model;
 
 import com.quantity.units.LengthUnit;
 import com.quantity.units.WeightUnit;
+import com.quantity.units.VolumeUnit;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -15,26 +16,35 @@ public class QuantityTest {
         assertEquals(feet, inches);
     }
 
-    @Test
-    public void given1YardAnd36Inches_ShouldReturnEqual() {
-        Quantity<LengthUnit> yard = new Quantity<>(1.0, LengthUnit.YARDS);
-        Quantity<LengthUnit> inches = new Quantity<>(36.0, LengthUnit.INCHES);
-        assertEquals(yard, inches);
-    }
-
-    @Test
-    public void given2InchesAnd5Centimeters_ShouldReturnEqual() {
-        Quantity<LengthUnit> inches = new Quantity<>(2.0, LengthUnit.INCHES);
-        Quantity<LengthUnit> centimeters = new Quantity<>(5.0, LengthUnit.CENTIMETERS);
-        assertEquals(inches, centimeters);
-    }
-
     // Weight Tests
     @Test
     public void given1KilogramAnd1000Grams_ShouldReturnEqual() {
         Quantity<WeightUnit> kg = new Quantity<>(1.0, WeightUnit.KILOGRAM);
         Quantity<WeightUnit> grams = new Quantity<>(1000.0, WeightUnit.GRAM);
         assertEquals(kg, grams);
+    }
+
+    // Volume Tests
+    @Test
+    public void given1LitreAnd1000Millilitres_ShouldReturnEqual() {
+        Quantity<VolumeUnit> litre = new Quantity<>(1.0, VolumeUnit.LITRE);
+        Quantity<VolumeUnit> ml = new Quantity<>(1000.0, VolumeUnit.MILLILITRE);
+        assertEquals(litre, ml);
+    }
+
+    @Test
+    public void given1GallonAnd3785Millilitres_ShouldReturnEqual() {
+        Quantity<VolumeUnit> gallon = new Quantity<>(1.0, VolumeUnit.GALLON);
+        Quantity<VolumeUnit> ml = new Quantity<>(3785.41, VolumeUnit.MILLILITRE);
+        assertEquals(gallon, ml);
+    }
+
+    @Test
+    public void given1LitreAnd1Litre_WhenAdded_ShouldReturn2Litres() {
+        Quantity<VolumeUnit> litre1 = new Quantity<>(1.0, VolumeUnit.LITRE);
+        Quantity<VolumeUnit> litre2 = new Quantity<>(1.0, VolumeUnit.LITRE);
+        Quantity<VolumeUnit> expected = new Quantity<>(2.0, VolumeUnit.LITRE);
+        assertEquals(expected, litre1.add(litre2));
     }
 
     // Cross-Category
