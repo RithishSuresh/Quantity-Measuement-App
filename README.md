@@ -10,3 +10,15 @@
   0 Feet == 0 Feet: true
   1 Foot == 1 Foot: true
   ```
+
+## UC2 - Feet and Inches Equality
+- **Objective**: Add separate Feet and Inches classes with static comparison.
+- **Concepts Used**: Core Java, OOP.
+- **Branch**: `uc2-feet-inches-equality`
+- **Sample Output**:
+  ```
+  === Quantity Measurement Application ===
+  0 Feet == 0 Feet: true
+  0 Inches == 0 Inches: true
+  1 Foot == 12 Inches: true
+  ```
