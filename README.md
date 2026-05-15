@@ -22,3 +22,15 @@
   0 Inches == 0 Inches: true
   1 Foot == 12 Inches: true
   ```
+
+## UC3 - Generic QuantityLength Class
+- **Objective**: Replace duplicated Feet/Inches logic and implement DRY principle.
+- **Concepts Used**: Core Java, Enums, DRY.
+- **Branch**: `uc3-generic-quantity-class`
+- **Sample Output**:
+  ```
+  === Quantity Measurement Application ===
+  0 Feet == 0 Feet: true
+  0 Inches == 0 Inches: true
+  1 Foot == 12 Inches: true
+  ```
