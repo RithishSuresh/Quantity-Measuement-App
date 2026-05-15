@@ -1,6 +1,8 @@
 package com.quantity.units;
 
-public enum LengthUnit {
+import com.quantity.interfaces.IMeasurable;
+
+public enum LengthUnit implements IMeasurable {
     FEET(12.0),
     INCHES(1.0),
     YARDS(36.0),
@@ -12,10 +14,12 @@ public enum LengthUnit {
         this.conversionFactor = conversionFactor;
     }
 
+    @Override
     public double convertToBaseUnit(double value) {
         return value * this.conversionFactor;
     }
 
+    @Override
     public double convertFromBaseUnit(double baseValue) {
         return baseValue / this.conversionFactor;
     }

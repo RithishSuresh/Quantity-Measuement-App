@@ -1,15 +1,18 @@
 package com.quantity.model;
 
-import com.quantity.units.LengthUnit;
+import com.quantity.interfaces.IMeasurable;
 import java.util.Objects;
 
-public class QuantityLength {
+public class Quantity<U extends IMeasurable> {
     private final double value;
-    private final LengthUnit unit;
+    private final U unit;
 
-    public QuantityLength(double value, LengthUnit unit) {
+    public Quantity(double value, U unit) {
         if (value < 0) {
-            throw new IllegalArgumentException("Length cannot be negative");
+            throw new IllegalArgumentException("Value cannot be negative");
+        }
+        if (unit == null) {
+            throw new IllegalArgumentException("Unit cannot be null");
         }
         this.value = value;
         this.unit = unit;
@@ -19,36 +22,41 @@ public class QuantityLength {
         return unit.convertToBaseUnit(value);
     }
 
-    public double convertTo(LengthUnit targetUnit) {
+    public double convertTo(U targetUnit) {
         if (targetUnit == null) {
             throw new IllegalArgumentException("Target unit cannot be null");
         }
         return targetUnit.convertFromBaseUnit(this.getBaseValue());
     }
 
-    public QuantityLength add(QuantityLength other) {
+    public Quantity<U> add(Quantity<U> other) {
         return this.add(other, this.unit);
     }
 
-    public QuantityLength add(QuantityLength other, LengthUnit targetUnit) {
+    public Quantity<U> add(Quantity<U> other, U targetUnit) {
         if (other == null || targetUnit == null) {
             throw new IllegalArgumentException("Arguments cannot be null");
         }
         double totalBaseValue = this.getBaseValue() + other.getBaseValue();
         double newValue = targetUnit.convertFromBaseUnit(totalBaseValue);
-        return new QuantityLength(newValue, targetUnit);
+        return new Quantity<>(newValue, targetUnit);
     }
 
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
-        QuantityLength that = (QuantityLength) obj;
-        return Math.abs(this.getBaseValue() - that.getBaseValue()) < 0.0001;
+        Quantity<?> that = (Quantity<?>) obj;
+        
+        if (!this.unit.getClass().equals(that.unit.getClass())) {
+            return false;
+        }
+
+        return Math.abs(this.getBaseValue() - that.getBaseValue()) < 0.001;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(getBaseValue());
+        return Objects.hash(getBaseValue(), unit.getClass());
     }
 }
